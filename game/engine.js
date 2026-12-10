@@ -201,8 +201,8 @@ export function createEngine(host, input, callbacks) {
         measured = 0;
       }
 
-      yaw -= (state.look.x * 2.22 + (Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft'))) * 1.65) * dt;
-      pitch -= (state.look.y * 1.63 + (Number(keys.has('ArrowDown')) - Number(keys.has('ArrowUp'))) * 1.2) * dt;
+      yaw -= (state.look.x * 1.3 + (Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft'))) * 1.65) * dt;
+      pitch -= (state.look.y * .95 + (Number(keys.has('ArrowDown')) - Number(keys.has('ArrowUp'))) * 1.2) * dt;
       pitch = T.MathUtils.clamp(pitch, -1.19, 1.19);
 
       const horizontal = Number(keys.has('KeyD')) - Number(keys.has('KeyA')) + state.move.x;

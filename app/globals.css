@@ -242,8 +242,9 @@ kbd {
   padding: 8px 12px;
 }
 .touch-controls {
-  display: flex; justify-content: space-between; position: absolute; left: var(--edge-left);
-  right: var(--edge-right); bottom: var(--stick-bottom); pointer-events: none;
+  display: flex; justify-content: space-between; position: absolute;
+  left: calc(var(--edge-left) + 8px); right: calc(var(--edge-right) + 8px);
+  bottom: var(--stick-bottom); pointer-events: none;
 }
 .touch-mode .interact {
   display: grid; place-items: center; transform: none; top: auto; left: auto;

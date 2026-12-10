@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { describeEntry } from '../game/journal.mjs';
 import { entryImage } from '../game/journal-art';
+import SceneLayer from './scene-layer';
 
 export default function Journal({ entries, selected, onSelect, close }) {
   const initialIndex = useRef(Math.max(0, entries.findIndex(entry => entry.id === selected)));
@@ -66,10 +67,10 @@ export default function Journal({ entries, selected, onSelect, close }) {
     scrollToSlide(Math.max(0, Math.min(last, next)), true);
   }
 
-  return <section className="scene-layer journal" aria-label="Dosar" aria-roledescription="carusel" onKeyDown={keyboard}>
+  return <SceneLayer className="journal" close={close} aria-label="Dosar" aria-roledescription="carusel" onKeyDown={keyboard}>
     <button className="icon-button journal-close" type="button" ref={closeButton} onClick={close} aria-label="Închide dosarul">×</button>
     {entries.length ? <>
-      <div className="journal-track" ref={track} onScroll={updateIndex}>
+      <div className="journal-track" ref={track} onScroll={updateIndex} data-scene-backdrop="">
         {entries.map((entry, i) => <figure key={entry.id} className="journal-slide"
           data-entry={entry.id} data-current={i === index ? '' : undefined} aria-hidden={i !== index}>
           <img src={entryImage(entry)} alt={describeEntry(entry)} width={640} height={680} draggable={false} />
@@ -85,5 +86,5 @@ export default function Journal({ entries, selected, onSelect, close }) {
         {String(index + 1).padStart(2, '0')} / {String(entries.length).padStart(2, '0')}
       </p>
     </> : <p className="journal-empty">Dosarul se completează pe măsură ce găsești indicii.</p>}
-  </section>;
+  </SceneLayer>;
 }

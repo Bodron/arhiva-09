@@ -32,7 +32,7 @@ function Joystick({ name, label, onMove }) {
     const distance = Math.hypot(dx, dy);
     const directionLength = distance || 1;
     const reach = Math.min(1, distance);
-    const strength = Math.max(0, (reach - .13) / .87) ** (name === 'look' ? 1.5 : 1);
+    const strength = Math.max(0, (reach - .13) / .87) ** (name === 'look' ? 2 : 1);
     const offset = reach * travel / directionLength;
     stick.current.style.transform = `translate(${dx * offset}px, ${dy * offset}px)`;
     onMove(name, { x: dx / directionLength * strength, y: dy / directionLength * strength });

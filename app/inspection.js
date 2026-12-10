@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef } from 'react';
+import SceneLayer from './scene-layer';
 
 export default function Inspection({ children, label, title, close, showJournal }) {
   const heading = useRef(null);
@@ -18,8 +19,8 @@ export default function Inspection({ children, label, title, close, showJournal 
     }
   }
 
-  return <section className="scene-layer inspection" aria-labelledby="inspection-title" onKeyDown={keyboard}>
-    <div className="inspection-body">
+  return <SceneLayer className="inspection" close={close} aria-labelledby="inspection-title" onKeyDown={keyboard}>
+    <div className="inspection-body" data-scene-backdrop="">
       <div className="panel">
         {label && <div className="eyebrow">{label}</div>}
         <h2 id="inspection-title" ref={heading} tabIndex={-1}>{title}</h2>
@@ -27,7 +28,7 @@ export default function Inspection({ children, label, title, close, showJournal 
       </div>
     </div>
     <button className="icon-button journal-close" type="button" aria-label="Închide" onClick={close}>×</button>
-  </section>;
+  </SceneLayer>;
 }
 
 export function DocumentText({ entry }) {
